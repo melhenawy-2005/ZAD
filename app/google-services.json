@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "791237019853",
+    "project_id": "zad-app-345df",
+    "storage_bucket": "zad-app-345df.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:791237019853:android:f990709345cd768a244184",
+        "android_client_info": {
+          "package_name": "com.example.zad"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzE8UqlEgDgheFYbQxWZ83hnCDrqK5IaY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
