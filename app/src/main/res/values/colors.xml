@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- ZAD Visual Identity Colors -->
+
+    <!-- Primary Navy Blue -->
+    <color name="zad_navy_primary">#172B56</color>
+
+    <!-- Secondary Action Blue -->
+    <color name="zad_blue_action">#2859BF</color>
+
+    <!-- Light Accent Blue -->
+    <color name="zad_blue_light_bg">#DCE8F3</color>
+
+    <!-- Red Danger Color -->
+    <color name="zad_red_danger">#D9534F</color>
+
+    <!-- Backgrounds & Borders -->
+    <color name="zad_bg_white">#FFFFFF</color>
+    <color name="zad_border_gray">#E2E8F0</color>
+
+    <!-- Typography Text Colors -->
+    <color name="zad_text_primary">#1A202C</color>
+    <color name="zad_text_secondary">#718096</color>
+
 </resources>
