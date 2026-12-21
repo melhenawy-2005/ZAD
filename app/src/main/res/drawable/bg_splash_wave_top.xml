@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="140dp"
+    android:viewportWidth="360"
+    android:viewportHeight="140">
+
+    <!-- الموجة العلوية الأساسية -->
+    <path
+        android:fillColor="@color/zad_wave_top_fill"
+        android:pathData="M0,0 L360,0 L360,55 C280,105 210,15 110,75 C65,102 25,95 0,80 Z" />
+
+    <!-- خط الإضاءة الرفيع على حافة الموجة -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/zad_wave_highlight_stroke"
+        android:strokeWidth="1.2"
+        android:pathData="M0,80 C25,95 65,102 110,75 C210,15 280,105 360,55" />
+
+    <!-- الموجة العلوية الثانية المتداخلة -->
+    <path
+        android:fillColor="@color/zad_wave_top_fill"
+        android:pathData="M0,0 L360,0 L360,30 C260,75 170,5 70,50 C35,66 15,62 0,55 Z" />
+</vector>
