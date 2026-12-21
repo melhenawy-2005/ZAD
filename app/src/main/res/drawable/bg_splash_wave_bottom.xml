@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="180dp"
+    android:viewportWidth="360"
+    android:viewportHeight="180">
+
+    <!-- الموجة الخلفية المرتفعة -->
+    <path
+        android:fillColor="@color/zad_wave_bottom_fill_1"
+        android:pathData="M0,180 L0,105 C70,135 160,40 250,85 C300,110 335,85 360,70 L360,180 Z" />
+
+    <!-- حد الإضاءة للموجة الخلفية -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/zad_wave_highlight_stroke"
+        android:strokeWidth="1"
+        android:pathData="M0,105 C70,135 160,40 250,85 C300,110 335,85 360,70" />
+
+    <!-- الموجة الأمامية السفلية -->
+    <path
+        android:fillColor="@color/zad_wave_bottom_fill_2"
+        android:pathData="M0,180 L0,130 C85,95 175,165 270,115 C315,92 340,105 360,118 L360,180 Z" />
+
+    <!-- حد الإضاءة للموجة الأمامية -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/zad_wave_highlight_stroke"
+        android:strokeWidth="0.9"
+        android:pathData="M0,130 C85,95 175,165 270,115 C315,92 340,105 360,118" />
+</vector>

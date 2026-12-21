@@ -1,25 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- ZAD Visual Identity Colors -->
+    <!-- Primary Brand Colors (ZAD Navy & Royal Blue) -->
+    <color name="zad_navy_dark">#0D1D36</color>
+    <color name="zad_navy_primary">#152C52</color>
+    <color name="zad_navy_center_glow">#214378</color>
+    <color name="zad_royal_blue">#2E5090</color>
+    <color name="zad_sky_accent">#5B89C7</color>
 
-    <!-- Primary Navy Blue -->
-    <color name="zad_navy_primary">#172B56</color>
+    <!-- Text & Neutral Colors -->
+    <color name="zad_white">#FFFFFF</color>
+    <color name="zad_ice_blue_text">#DCE8F5</color>
+    <color name="zad_muted_blue_text">#9FB3CC</color>
 
-    <!-- Secondary Action Blue -->
-    <color name="zad_blue_action">#2859BF</color>
+    <!-- Wave Colors (With Transparency) -->
+    <color name="zad_wave_top_fill">#243F6E99</color>
+    <color name="zad_wave_bottom_fill_1">#1D3866AA</color>
+    <color name="zad_wave_bottom_fill_2">#112445CC</color>
+    <color name="zad_wave_highlight_stroke">#33DCE8F5</color>
 
-    <!-- Light Accent Blue -->
-    <color name="zad_blue_light_bg">#DCE8F3</color>
+    <!-- Horizontal Progress Bar Colors -->
+    <color name="zad_progress_track">#330A1629</color>
+    <color name="zad_progress_stroke">#4D5B89C7</color>
+    <color name="zad_progress_fill_start">#3E6CB0</color>
+    <color name="zad_progress_fill_end">#99C2FF</color>
 
-    <!-- Red Danger Color -->
-    <color name="zad_red_danger">#D9534F</color>
-
-    <!-- Backgrounds & Borders -->
+    <!-- General App Colors (Ready for next screens) -->
     <color name="zad_bg_white">#FFFFFF</color>
+    <color name="zad_bg_cool_mist">#F4F7FB</color>
     <color name="zad_border_gray">#E2E8F0</color>
-
-    <!-- Typography Text Colors -->
     <color name="zad_text_primary">#1A202C</color>
     <color name="zad_text_secondary">#718096</color>
-
+    <color name="zad_red_danger">#C53030</color>
 </resources>
