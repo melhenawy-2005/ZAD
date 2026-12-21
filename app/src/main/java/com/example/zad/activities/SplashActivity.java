@@ -8,6 +8,7 @@ import android.os.Looper;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.zad.MainActivity;
 import com.example.zad.R;
 
 public class SplashActivity extends AppCompatActivity {
@@ -21,12 +22,12 @@ public class SplashActivity extends AppCompatActivity {
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
 
-            Intent registerIntent = new Intent(
+            Intent intent = new Intent(
                     SplashActivity.this,
-                    RegisterActivity.class
+                    MainActivity.class
             );
 
-            startActivity(registerIntent);
+            startActivity(intent);
             finish();
 
         }, SPLASH_DISPLAY_LENGTH);
