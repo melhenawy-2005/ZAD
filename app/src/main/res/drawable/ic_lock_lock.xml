@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- الإطار الخارجي للأجندة/التقويم -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M5,6.5A1.5,1.5 0,0 1,6.5 5h11A1.5,1.5 0,0 1,19 6.5v12A1.5,1.5 0,0 1,17.5 20h-11A1.5,1.5 0,0 1,5 18.5v-12z"
+        android:strokeColor="#8E8E93"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round" />
+
+    <!-- الخط العلوي الفاصل -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M5,9.5h14"
+        android:strokeColor="#8E8E93"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round" />
+
+    <!-- حلقتا التثبيت العلوية -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M8.5,3.5v3M15.5,3.5v3"
+        android:strokeColor="#8E8E93"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round" />
+
+</vector>
