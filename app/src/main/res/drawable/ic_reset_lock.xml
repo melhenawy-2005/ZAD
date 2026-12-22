@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+
+    <path
+        android:fillColor="#DCE6F5"
+        android:pathData="M21,30 L45,30 A4,4 0 0,1 49,34 L49,54 A4,4 0 0,1 45,58 L21,58 A4,4 0 0,1 17,54 L17,34 A4,4 0 0,1 21,30 Z" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M21,30 L45,30 A4,4 0 0,1 49,34 L49,54 A4,4 0 0,1 45,58 L21,58 A4,4 0 0,1 17,54 L17,34 A4,4 0 0,1 21,30 Z"
+        android:strokeWidth="2.5"
+        android:strokeColor="@color/zad_navy_primary"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M24,30 L24,22 A9,9 0 0,1 42,22 L42,30"
+        android:strokeWidth="2.5"
+        android:strokeColor="@color/zad_navy_primary"
+        android:strokeLineCap="round" />
+
+    <path
+        android:fillColor="@color/zad_navy_primary"
+        android:pathData="M33,40 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <path
+        android:fillColor="@color/zad_navy_primary"
+        android:pathData="M31.5,42 L34.5,42 L35,49 L31,49 Z" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M53,36 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0"
+        android:strokeWidth="2.5"
+        android:strokeColor="@color/zad_navy_primary" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,41 L39,50 L39,55 L44,55 L44,52 L47,52 L47,49 L51,45"
+        android:strokeWidth="2.5"
+        android:strokeColor="@color/zad_navy_primary"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+</vector>
