@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="412dp"
+    android:height="128dp"
+    android:viewportWidth="412"
+    android:viewportHeight="128">
+
+    <!-- الطبقة الفاتحة الثانية تحت الكحلي -->
+    <path
+        android:fillColor="@color/zad_ice_blue_text"
+        android:pathData="M0,0 L412,0 L412,118 C345,86 272,72 206,86 C138,100 68,116 0,124 Z" />
+
+    <!-- الطبقة الكحلية الرئيسية -->
+    <path
+        android:fillColor="@color/zad_navy_primary"
+        android:pathData="M0,0 L412,0 L412,102 C340,78 272,70 206,82 C138,94 68,102 0,94 Z" />
+
+</vector>
