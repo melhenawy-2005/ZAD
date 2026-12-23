@@ -1,5 +1,6 @@
 package com.example.zad.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Toast;
@@ -8,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
+import com.example.zad.MainActivity;
 import com.example.zad.R;
 import com.example.zad.databinding.ActivityEditBookBinding;
 import com.google.firebase.auth.FirebaseAuth;
@@ -161,6 +163,9 @@ public class EditBookActivity extends AppCompatActivity {
                 .addOnSuccessListener(unused -> {
                     showMessage("Book details updated successfully!");
                     setResult(RESULT_OK);
+                    Intent intent = new Intent(this, MainActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 })
                 .addOnFailureListener(e -> {
