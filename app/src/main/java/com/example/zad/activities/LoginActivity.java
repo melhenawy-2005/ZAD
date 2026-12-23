@@ -47,6 +47,8 @@ public class LoginActivity extends AppCompatActivity {
 
         binding.tvForgotPassword.setOnClickListener(v -> showForgotPasswordDialog());
 
+
+
         binding.tvRegisterLink.setOnClickListener(v -> {
             Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
             startActivity(intent);
@@ -95,6 +97,7 @@ public class LoginActivity extends AppCompatActivity {
 
                     if (task.isSuccessful()) {
                         FirebaseUser user = mAuth.getCurrentUser();
+
                         if (user != null && user.isEmailVerified()) {
                             Intent intent = new Intent(LoginActivity.this, MainActivity.class);
                             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
