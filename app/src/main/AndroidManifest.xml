@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -16,12 +15,38 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ZAD">
 
-        <activity android:name=".activities.RegisterActivity" android:exported="false" />
-        <activity android:name=".activities.SplashActivity" android:exported="false" />
-        <activity android:name=".activities.ProfileActivity" android:exported="true" />
-        <activity android:name=".activities.PostNewBookActivity" android:exported="false" />
-        <activity android:name=".MainActivity" android:exported="false" />
+        <activity
+            android:name=".activities.RegisterActivity"
+            android:exported="false" />
 
+        <activity
+            android:name=".activities.SplashActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.ProfileActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".activities.PostNewBookActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.EditBookActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.VerifyEmailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.DialogForgotPassword"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
 
         <activity
             android:name=".activities.LoginActivity"
@@ -41,5 +66,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
     </application>
 </manifest>
