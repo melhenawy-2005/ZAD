@@ -21,15 +21,7 @@
         <activity android:name=".activities.ProfileActivity" android:exported="true" />
         <activity android:name=".activities.PostNewBookActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="false" />
-        <activity
-            android:name=".activities.DialogForgotPassword"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activities.AddBookActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".activities.EditBookActivity" android:exported="false" />
+
 
         <activity
             android:name=".activities.LoginActivity"
