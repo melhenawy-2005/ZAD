@@ -111,6 +111,20 @@ public class EditBookActivity extends AppCompatActivity {
         binding.etPrice.setEnabled(!donation);
         binding.layoutPriceBox.setAlpha(donation ? 0.5f : 1f);
 
+        if (donation) {
+            binding.etPrice.setText("0");
+            binding.tvCardStatus.setText("Free Donation");
+            binding.tvCardPrice.setText("Free");
+        } else {
+            if ("0".equals(binding.etPrice.getText().toString().trim())
+                    || "0.0".equals(binding.etPrice.getText().toString().trim())) {
+                binding.etPrice.setText("");
+            }
+            binding.tvCardStatus.setText("For Sale");
+            String currentPrice = binding.etPrice.getText().toString().trim();
+            binding.tvCardPrice.setText(currentPrice.isEmpty() ? "₪ 0" : "₪ " + currentPrice);
+        }
+
         int white = ContextCompat.getColor(this, R.color.zad_white);
         int navy = ContextCompat.getColor(this, R.color.zad_navy_primary);
 
@@ -121,7 +135,6 @@ public class EditBookActivity extends AppCompatActivity {
         binding.tvDonation.setTextColor(donation ? white : navy);
         binding.ivDonationIcon.setColorFilter(donation ? white : navy);
     }
-
     private void saveChanges() {
         String title = binding.etBookTitle.getText().toString().trim();
         String courseCode = binding.etCourseCode.getText().toString().trim().toUpperCase();
