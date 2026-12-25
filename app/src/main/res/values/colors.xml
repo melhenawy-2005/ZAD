@@ -24,6 +24,11 @@
     <color name="zad_progress_fill_start">#3E6CB0</color>
     <color name="zad_progress_fill_end">#99C2FF</color>
     <color name="zad_action_blue">#1D5BD6</color>
+    <!-- Badges Colors for My Listings Screen -->
+    <color name="zad_badge_sale_bg">#E6F4EA</color>
+    <color name="zad_badge_sale_text">#1E7E34</color>
+    <color name="zad_badge_free_bg">#E3EEFF</color>
+    <color name="zad_badge_free_text">#1D5BD6</color>
 
     <!-- General App Colors (Ready for next screens) -->
     <color name="zad_bg_white">#FFFFFF</color>
