@@ -31,19 +31,9 @@
         android:textColor="@color/zad_navy_dark"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toStartOf="@id/iv_more_options"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/iv_book_cover"
         app:layout_constraintTop_toTopOf="@id/iv_book_cover" />
-
-    <ImageView
-        android:id="@+id/iv_more_options"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
-        android:contentDescription="More options"
-        android:src="@drawable/ic_more_vert"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/iv_book_cover"
-        app:tint="@color/zad_navy_dark" />
 
     <TextView
         android:id="@+id/tv_course_code"
@@ -86,10 +76,11 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <ImageView
-            android:layout_width="15dp"
-            android:layout_height="15dp"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_edit"
+            android:id="@+id/iv_edit_book"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:contentDescription="Edit book"
+            android:src="@drawable/ic_edit_book"
             app:tint="@color/zad_navy_primary" />
 
         <TextView
@@ -100,6 +91,7 @@
             android:textColor="@color/zad_navy_dark"
             android:textSize="13sp"
             android:textStyle="bold" />
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

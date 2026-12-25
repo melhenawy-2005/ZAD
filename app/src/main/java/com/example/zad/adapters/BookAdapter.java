@@ -1,4 +1,3 @@
-
 package com.example.zad.adapters;
 
 import android.view.LayoutInflater;
@@ -13,42 +12,45 @@ import com.example.zad.R;
 import com.example.zad.databinding.ItemBookCardBinding;
 import com.example.zad.models.Book;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder> {
 
-    private List<Book> bookList;
+    private final List<Book> bookList;
+    private final OnBookActionListener listener;
 
-    public BookAdapter(List<Book> bookList) {
+    public interface OnBookActionListener {
+        void onBookEditClick(Book book);
+    }
+
+    public BookAdapter(List<Book> bookList, OnBookActionListener listener) {
         this.bookList = bookList;
+        this.listener = listener;
     }
 
     @NonNull
     @Override
     public BookViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_book_card, parent, false);
-
         return new BookViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull BookViewHolder holder, int position) {
-
         Book book = bookList.get(position);
 
-        holder.binding.tvBookTitle.setText(book.getTitle());
+        holder.binding.tvBookTitle.setText(
+                book.getTitle() != null ? book.getTitle() : "Untitled Book"
+        );
 
-        holder.binding.tvCourseCode.setText(book.getCourseCode());
+        holder.binding.tvCourseCode.setText(
+                book.getCourseCode() != null ? book.getCourseCode() : "No Course"
+        );
 
         if (book.isFree()) {
-
             holder.binding.tvBookBadge.setText("FREE");
-
         } else {
-
             holder.binding.tvBookBadge.setText(
                     "For Sale • ₪ " + book.getPrice()
             );
@@ -60,6 +62,10 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
                 .error(R.drawable.bg_book_cover_placeholder)
                 .centerCrop()
                 .into(holder.binding.ivBookCover);
+
+        holder.binding.btnEditBook.setOnClickListener(v -> {
+            if (listener != null) listener.onBookEditClick(book);
+        });
     }
 
     @Override
@@ -68,23 +74,18 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
     }
 
     public void updateBooks(List<Book> newBooks) {
-
         bookList.clear();
-
         if (newBooks != null) {
             bookList.addAll(newBooks);
         }
-
         notifyDataSetChanged();
     }
 
-    public class BookViewHolder extends RecyclerView.ViewHolder {
-
+    static class BookViewHolder extends RecyclerView.ViewHolder {
         ItemBookCardBinding binding;
 
         public BookViewHolder(@NonNull View itemView) {
             super(itemView);
-
             binding = ItemBookCardBinding.bind(itemView);
         }
     }
