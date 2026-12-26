@@ -17,6 +17,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
+import android.content.Intent;
 
 public class RegisterActivity extends AppCompatActivity {
 
@@ -61,9 +62,12 @@ public class RegisterActivity extends AppCompatActivity {
 
         binding.btnCreateAccount.setOnClickListener(v -> registerStudent());
 
-        binding.tvLogIn.setOnClickListener(v ->
-                Toast.makeText(this, "Navigate to Login screen (US-02)", Toast.LENGTH_SHORT).show()
-        );
+        binding.tvLogIn.setOnClickListener(v -> {
+            Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
+        });
     }
 
     private void registerStudent() {

@@ -1,9 +1,11 @@
 package com.example.zad.activities;
 
 import android.Manifest;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.PopupMenu;
 import android.widget.Toast;
 
@@ -19,6 +21,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import com.cloudinary.android.MediaManager;
 import com.cloudinary.android.callback.ErrorInfo;
 import com.cloudinary.android.callback.UploadCallback;
+import com.example.zad.MainActivity;
 import com.example.zad.R;
 import com.example.zad.databinding.ActivityPostNewBookBinding;
 import com.example.zad.models.Book;
@@ -73,6 +76,7 @@ public class PostNewBookActivity extends AppCompatActivity {
                 uri -> {
                     if (uri != null) {
                         selectedImageUri = uri;
+                        showCoverPreview(uri);
                         Toast.makeText(this, "Cover photo selected successfully!", Toast.LENGTH_SHORT).show();
                     }
                 }
@@ -84,6 +88,7 @@ public class PostNewBookActivity extends AppCompatActivity {
                 success -> {
                     if (success && cameraImageUri != null) {
                         selectedImageUri = cameraImageUri;
+                        showCoverPreview(cameraImageUri);
                         Toast.makeText(this, "Photo captured and saved successfully!", Toast.LENGTH_SHORT).show();
                     }
                 }
@@ -101,8 +106,13 @@ public class PostNewBookActivity extends AppCompatActivity {
                 }
         );
 
-        // زر الرجوع
-        binding.ivBack.setOnClickListener(v -> finish());
+        // زر الرجوع: يرجع المستخدم إلى MainActivity
+        binding.ivBack.setOnClickListener(v -> {
+            Intent intent = new Intent(PostNewBookActivity.this, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
+        });
 
         // التبديل بين البيع والتبرع المجاني
         binding.btnTypeSell.setOnClickListener(v -> setListingType(false));
@@ -121,6 +131,13 @@ public class PostNewBookActivity extends AppCompatActivity {
         setListingType(false);
     }
 
+    private void showCoverPreview(Uri imageUri) {
+        binding.ivCoverPreview.setImageURI(null);
+        binding.ivCoverPreview.setImageURI(imageUri);
+        binding.ivCoverPreview.setVisibility(View.VISIBLE);
+        binding.layoutUploadPlaceholder.setVisibility(View.GONE);
+    }
+
     private void initCloudinary() {
         try {
             MediaManager.get();
@@ -137,7 +154,6 @@ public class PostNewBookActivity extends AppCompatActivity {
                 .setTitle("Book Cover Photo")
                 .setItems(options, (dialog, which) -> {
                     if (which == 0) {
-                        // الخيار الأول: الكاميرا
                         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
                                 == PackageManager.PERMISSION_GRANTED) {
                             openCamera();
@@ -145,7 +161,6 @@ public class PostNewBookActivity extends AppCompatActivity {
                             requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA);
                         }
                     } else {
-                        // الخيار الثاني: المعرض
                         pickImageLauncher.launch("image/*");
                     }
                 })
@@ -299,7 +314,6 @@ public class PostNewBookActivity extends AppCompatActivity {
 
         Toast.makeText(this, "Uploading cover photo...", Toast.LENGTH_SHORT).show();
 
-        // تشغيل الرفع في خيط خلفي لتجنب تجمد الشاشة (ANR)
         new Thread(() -> {
             try {
                 MediaManager.get().upload(selectedImageUri)

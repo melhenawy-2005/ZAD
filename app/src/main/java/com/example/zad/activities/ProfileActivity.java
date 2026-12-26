@@ -96,7 +96,8 @@ public class ProfileActivity extends AppCompatActivity {
                     if (documentSnapshot.exists()) {
                         String fullName = documentSnapshot.getString("fullName");
                         String major = documentSnapshot.getString("major");
-                        String whatsapp = documentSnapshot.getString("whatsapp");
+                        String whatsapp = documentSnapshot.getString("whatsappNumber");
+
 
                         if (fullName != null) {
                             binding.etFullName.setText(fullName);
@@ -185,7 +186,7 @@ public class ProfileActivity extends AppCompatActivity {
         updates.put("email", currentUser.getEmail());
         updates.put("fullName", fullName);
         updates.put("major", major);
-        updates.put("whatsapp", whatsapp);
+        updates.put("whatsappNumber", whatsapp);
         updates.put("subscribedCourses", subscribedCourses);
 
         binding.btnSaveChanges.setEnabled(false);

@@ -11,6 +11,8 @@ import com.bumptech.glide.Glide;
 import com.example.zad.R;
 import com.example.zad.databinding.ItemBookCardBinding;
 import com.example.zad.models.Book;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.util.List;
 
@@ -63,9 +65,19 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
                 .centerCrop()
                 .into(holder.binding.ivBookCover);
 
-        holder.binding.btnEditBook.setOnClickListener(v -> {
-            if (listener != null) listener.onBookEditClick(book);
-        });
+        // إظهار زر التعديل فقط إذا كان المستخدم الحالي هو صاحب الكتاب
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        String currentUserId = currentUser != null ? currentUser.getUid() : "";
+
+        if (book.getSellerId() != null && book.getSellerId().equals(currentUserId)) {
+            holder.binding.btnEditBook.setVisibility(View.VISIBLE);
+            holder.binding.btnEditBook.setOnClickListener(v -> {
+                if (listener != null) listener.onBookEditClick(book);
+            });
+        } else {
+            holder.binding.btnEditBook.setVisibility(View.GONE);
+            holder.binding.btnEditBook.setOnClickListener(null);
+        }
     }
 
     @Override
